@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Conversation Navigator</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header>
+    <h1>Conversation Navigator</h1>
+    <span id="backend-dot" class="dot" title="Backend status unknown" aria-label="Backend status"></span>
+  </header>
+
+  <section id="conv-bar">
+    <div id="conv-title">—</div>
+    <div id="conv-meta"></div>
+  </section>
+
+  <section id="toolbar">
+    <button id="btn-index" class="primary" disabled>Generate index</button>
+    <button id="btn-update" class="primary" hidden>Update</button>
+    <button id="btn-refresh" class="icon" title="Re-read the page from scratch (use this if the panel looks stale)" aria-label="Refresh">⟳</button>
+    <button id="btn-older" title="Scroll through the whole chat so every message is read" disabled>Scan chat</button>
+    <button id="btn-expand" class="icon" title="Expand all" aria-label="Expand all" disabled>⊞</button>
+    <button id="btn-collapse" class="icon" title="Collapse all" aria-label="Collapse all" disabled>⊟</button>
+  </section>
+
+  <div id="search-bar"><input id="filter" type="search" placeholder="Search topics and answers…" autocomplete="off" disabled></div>
+  <div id="banner" role="status" hidden></div>
+  <main id="view" aria-live="polite"></main>
+
+  <footer>
+    <details>
+      <summary>Settings</summary>
+      <label>Backend URL <input id="set-url" type="url" spellcheck="false"></label>
+      <label class="row"><input id="set-auto" type="checkbox"> Auto-update when new messages appear</label>
+      <div class="row"><button id="btn-save">Save</button><button id="btn-test">Test connection</button><button id="btn-debug" title="Copies a short report of what the extension sees on the page">Copy diagnostics</button></div>
+      <p class="hint">Only message text needed for indexing is sent to your local backend. Transcripts are never stored by the extension.</p>
+    </details>
+  </footer>
+
+  <script src="../services/storage.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

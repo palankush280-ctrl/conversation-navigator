@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Conversation Navigator",
+  "version": "1.0.0",
+  "description": "Turn long ChatGPT conversations into an expandable hierarchy of topics. Click a topic to jump to it.",
+  "permissions": ["sidePanel", "storage", "unlimitedStorage", "tabs", "scripting"],
+  "host_permissions": [
+    "https://chatgpt.com/*",
+    "https://chat.openai.com/*",
+    "http://127.0.0.1:8000/*",
+    "http://localhost:8000/*"
+  ],
+  "background": { "service_worker": "background/service-worker.js" },
+  "side_panel": { "default_path": "sidepanel/sidepanel.html" },
+  "action": { "default_title": "Open Conversation Navigator" },
+  "icons": { "16": "icons/icon16.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "content_scripts": [
+    {
+      "matches": ["https://chatgpt.com/*", "https://chat.openai.com/*"],
+      "js": ["content/message-extractor.js", "content/navigator.js", "content/content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
